@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoverTrace · Drivetrain Diagnostics</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="overline">DIFFERENTIAL-DRIVE TELEMETRY</p>
+      <h1>RoverTrace</h1>
+      <p>Replay a rover’s wheel, gyro, and motor current data to see where its motion and sensors disagree.</p>
+    </header>
+    <section class="toolbar" aria-label="Replay source">
+      <label>Demo run<select id="scenario"></select></label>
+      <label>Track width (m)<input id="track" type="number" min="0.001" step="any" value="0.32" required></label>
+      <label class="import">Open telemetry CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+      <label class="mask"><input id="mask" type="checkbox"> Mask motor current</label>
+      <button id="save-csv">Export CSV</button>
+      <button id="save-report">Export report</button>
+    </section>
+    <p id="source" role="status"></p>
+    <p id="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="panel wave" aria-labelledby="signals-title">
+        <div class="section-title">
+          <h2 id="signals-title">Signal replay</h2>
+          <output id="time">0.00 s</output>
+        </div>
+        <div class="plot">
+          <canvas id="chart" role="img" aria-label="Wheel speed, yaw rate, and motor current over time. Use the time slider for exact values."></canvas>
+          <span id="cursor" aria-hidden="true"></span>
+        </div>
+        <div class="legend"><span class="teal">Left wheel / encoder yaw</span><span class="blue">Right wheel / gyro yaw</span><span class="orange">Diagnostic interval</span></div>
+        <div class="transport">
+          <button id="play">Play replay</button>
+          <input id="scrub" type="range" min="0" max="1" value="0" step="any" aria-label="Replay time">
+        </div>
+        <dl id="readings" class="readings"></dl>
+      </section>
+      <aside class="panel diagnostics" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Diagnostic events</h2>
+        <p id="event-count"></p>
+        <ul id="events"></ul>
+        <div id="evidence" hidden>
+          <h3 id="event-title"></h3>
+          <p id="event-time"></p>
+          <ul id="reasons"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

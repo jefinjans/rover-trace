@@ -1,0 +1,12 @@
+{
+  "name": "rover-trace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node server.mjs",
+    "test": "node --test",
+    "benchmark": "node cli.mjs benchmark"
+  }
+}
