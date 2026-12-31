@@ -1,5 +1,5 @@
-import { defaults, labels, parseCsv, replay, toCsv } from "../src/replay.mjs";
-import { scenarios, simulate, withoutCurrent } from "../src/scenarios.mjs";
+import { defaults, labels, parseCsv, replay, toCsv } from "./src/replay.mjs";
+import { scenarios, simulate, withoutCurrent } from "./src/scenarios.mjs";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("chart");

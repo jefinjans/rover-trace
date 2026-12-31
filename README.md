@@ -1,5 +1,7 @@
 # RoverTrace
 
+[**Launch the live demo**](https://jefinjans.github.io/rover-trace/) to replay a fault in your browser. No installation or account is required.
+
 RoverTrace replays drivetrain telemetry from a differential-drive rover and shows the evidence behind each diagnostic event. A stalled wheel, a frozen encoder, and a spinning tire all affect odometry. Comparing wheel speed, yaw rate, and per-motor current helps distinguish some of those cases when reviewing a run.
 
 ![RoverTrace replay highlights a stalled wheel, then changes the diagnosis to unresolved when motor current is masked.](docs/demo.gif)
@@ -8,7 +10,7 @@ The same synthetic run is replayed twice. With current data, RoverTrace flags a 
 
 ROS 2's differential-drive controller uses joint feedback for odometry. Research has demonstrated motor-current and IMU methods for slip detection, and Bosch Research provides general ROS bag fault injection. RoverTrace contributes a small, ROS-independent workflow for **replaying and triaging several drivetrain faults, testing what changes when current data is removed, and documenting when the cause remains unresolved**. [ROS 2 controller documentation](https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html) · [Motor-current slip detection](https://iris.poliba.it/handle/11589/262359) · [IMU slip detection](https://ieeexplore.ieee.org/abstract/document/11098286) · [ROS bag fault injection](https://github.com/boschresearch/rosbag-fault-injection)
 
-## Run the demo
+## Run locally
 
 Requires Node.js 22 or newer. No package installation is needed.
 
